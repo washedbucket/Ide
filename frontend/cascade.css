@@ -1,0 +1,82 @@
+/* Cascade look: the Cascade app's type, rounder shapes and quieter chrome over the editor's own layout. Colors come
+     from the theme (settings.rs); this file only shapes things.
+   
+   
+   Note:
+   
+   Activity bar: rounded buttons with a soft fill instead of a left stripe, and the Cascade mark on top. */
+
+@font-face { font-family: "Cascade Sans"; src: url("fonts/cascade-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --ui-font: "Cascade Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --radius: 10px; --on-accent: #fff; }
+:root[data-theme="dark"] { --on-accent: #111214; --hover: rgba(255, 255, 255, 0.06); --border: rgba(255, 255, 255, 0.08); }
+:root[data-theme="light"] { --hover: rgba(0, 0, 0, 0.05); --border: rgba(0, 0, 0, 0.08); }
+html, body { font-size: 13px; letter-spacing: -0.003em; }
+button { border-radius: 8px; }
+button.primary { color: var(--on-accent); }
+input, textarea, select { border-radius: 9px; }
+
+#activity { width: 52px; gap: 6px; padding-top: 10px; background: var(--bg); border-right: 0; }
+#activity::before { content: ""; width: 26px; height: 26px; margin-bottom: 8px; border-radius: 7px; background: var(--text); -webkit-mask: url("logo.svg") center / 26px 26px no-repeat; mask: url("logo.svg") center / 26px 26px no-repeat; }
+#activity .act { width: 38px; height: 38px; border-radius: 10px; border-left: 0; }
+#activity .act.active { background: var(--hover); color: var(--text); }
+#activity .act:hover { background: var(--hover); }
+
+#sidebar { margin: 6px 0 6px 0; border-radius: 14px; border: 1px solid var(--border); }
+#sidebar header { letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 600; }
+
+/* Side panels and the bottom panel read as cards on the window background. */
+/* Tabs: pills instead of a top stripe. */
+.tab { margin: 5px 2px; height: 28px; border: 0; border-radius: 9px; padding: 0 6px 0 12px; }
+.tab.active { box-shadow: none; background: var(--hover); }
+.tab .close { border-radius: 6px; }
+
+#statusbar { background: var(--bg) !important; color: var(--weak) !important; border-top: 1px solid var(--border); }
+#statusbar * { color: inherit; }
+
+/* Status bar: the panel color, not a bright strip. */
+/* Menus, dialogs, the palette and tooltips.
+   
+   Note:
+   
+   Double clicks on the chrome select nothing; text in the editor, panels and preview still selects. */
+.menu, .dialog, #palette, .palette, .cm-tooltip, .toast { border-radius: 12px !important; }
+
+#activity, #sidebar header, #sidebar summary, #tree, #panel-tabs, .group .tabs, #statusbar, #menu, .preview-bar, #welcome h1 { -webkit-user-select: none; user-select: none; }
+#panel { border-radius: 14px 14px 0 0; border: 1px solid var(--border); border-bottom: 0; }
+#panel-tabs > button { border: 0; border-radius: 8px; padding: 3px 10px; }
+#panel-tabs > button.active { background: var(--hover); }
+#sidebar .view input, #sidebar .view textarea { margin-bottom: 6px; }
+
+/* Narrow screens: activity bar along the bottom, side panel as a drawer, preview over the editor. */
+@media (max-width: 700px) {
+  html, body { font-size: 14px; }
+  #main { flex-direction: column; position: relative; }
+  #center { order: 1; min-height: 0; }
+  #activity { order: 2; width: 100%; height: 52px; flex: none; flex-direction: row; justify-content: space-around; padding: 4px; border-top: 1px solid var(--border); }
+  #activity::before, #activity .grow { display: none; }
+  #activity .act { width: 44px; height: 44px; padding: 10px; }
+  #sidebar { position: absolute; z-index: 40; left: 0; top: 0; bottom: 52px; margin: 0; width: min(320px, 88vw) !important; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); }
+  #sash-side, #sash-preview { display: none; }
+  #preview { position: absolute; inset: 0; z-index: 20; width: auto !important; }
+  #preview[hidden] { display: none; }
+  #panel { height: 45vh; }
+  #panel-tabs { overflow-x: auto; }
+  #panel-tabs > button { flex: none; }
+  #statusbar { overflow-x: auto; }
+  #sb-index, #sb-sandbox, #sb-eol, #sb-indent { display: none; }
+  .group-host + * , #groups .group + .group { min-width: 0; }
+  .debug-side { display: none; }
+}
+
+/* JetBrains-style title bar: mode, run and search on the right; the mode's colour marks the active tool window. */
+#titlebar { height: 40px; }
+#run-widget { display: flex; align-items: center; gap: 6px; padding-right: 10px; }
+#run-widget select, #run-widget button { height: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--text); font: inherit; font-size: 12px; }
+#run-widget select { padding: 0 8px; }
+#run-widget button { min-width: 28px; cursor: pointer; }
+#run-widget button:hover, #run-widget select:hover { background: var(--hover); }
+#run-widget option { color: #000; }
+#titlebar span::before { content: ""; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--mode-accent, #3574f0); }
+#activity .act.active { box-shadow: inset 2px 0 0 var(--mode-accent, #3574f0); }
+#mode-tools { display: flex; gap: 6px; }
+#mode-tools button { padding: 0 10px; }

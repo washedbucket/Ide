@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "cli",
+    "editor",
+    "extension",
+    "term",
+]
+default-members = [
+    "cli",
+    "extension",
+    "term",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+repository = "https://github.com/washedbucket/Ide"
+
+[workspace.dependencies]
+tokio = { package = "awsync", path = "../Libs/crates/awsync" }
+url = { package = "waylink", path = "../Libs/crates/waylink" }
+extras = { path = "../Libs/crates/extras", version = "0.1.0" }
+netwrd = { path = "../Netwrd/net", version = "0.1.0" }
+serde_json = { package = "marshl-json", path = "../Libs/crates/marshl-json" }
+serde = { package = "marshl", path = "../Libs/crates/marshl", features = ["derive"] }
+
+[profile.release]
+# No debug info, debug assertions or overflow checks: the release defaults.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.release-fast]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

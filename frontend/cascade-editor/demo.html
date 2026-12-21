@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+-->
+
+<!--
+<!— A page for trying the Cascade editor on its own and for its browser tests (test-view.cjs). —>
+-->
+<html><head><meta charset="utf-8"><title>Cascade editor</title>
+<style>
+:root{--text:#ececea;--selection:#2f3646;--editor-font:'Cascade Mono',monospace}
+body{margin:0;background:#171717;color:#ececea;height:100vh}
+#host{height:100vh}
+.cm-gutters{background:#171717;color:#666}.cm-activeLine{background:rgba(255,255,255,.04)}.cm-activeLineGutter{color:#ddd}
+.tok-keyword{color:#c678dd}.tok-string{color:#98c379}.tok-comment{color:#7f848e;font-style:italic}.tok-number{color:#d19a66}.tok-typeName{color:#e5c07b}.tok-function{color:#61afef}
+.cm-searchMatch{background:rgba(229,192,123,.3)}.cm-selectionMatch{background:rgba(97,175,239,.18)}.cm-matchingBracket{outline:1px solid #888}
+.cm-search{display:flex;gap:4px;padding:4px;background:#222}
+</style></head><body><div id="host"></div>
+<script type="module">
+import { EditorView, EditorState, basicSetup, RuleLanguage } from './commands.js';
+const rust = new RuleLanguage({ name: 'rust', keywords: ['fn', 'let', 'mut', 'pub', 'struct', 'impl', 'use', 'return', 'if', 'else', 'for', 'in', 'while', 'match'], types: ['String', 'Vec', 'u32', 'i64', 'bool'], lineComments: ['//'], blockComment: ['/*', '*/'], strings: [['"', '"', true]] });
+const doc = 'fn main() {\n    // Cascade editor\n    let greeting = "hello";\n    println!("{greeting}, world");\n}\n';
+window.view = new EditorView({ state: EditorState.create({ doc, extensions: basicSetup(rust) }), parent: document.getElementById('host') });
+window.EditorState = EditorState; window.basicSetup = basicSetup; window.rust = rust;
+view.focus();
+</script></body></html>

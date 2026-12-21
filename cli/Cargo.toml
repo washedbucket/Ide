@@ -1,0 +1,15 @@
+[package]
+name = "cascade-ide-cli"
+description = "Cascade IDE in the terminal: a Vim editor"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[[bin]]
+name = "cascade-ide-cli"
+path = "src/main.rs"
+
+[dependencies]
+extras = { workspace = true }

@@ -1,0 +1,16 @@
+{
+  "name": "word-stats",
+  "version": "1.0.0",
+  "description": "Word count in the status bar, a frequent-words panel, word completion and hover, and long-line hints.",
+  "command": ["python3", "main.py"],
+  "permissions": ["read_files"],
+  "commands": [
+    { "id": "refresh", "title": "Refresh word stats", "key": "Ctrl+Alt+W" },
+    { "id": "limit", "title": "Set long-line limit…" }
+  ],
+  "events": ["open", "save"],
+  "file_types": ["md", "txt"],
+  "completion": true,
+  "hover": true,
+  "panels": [{ "id": "words", "title": "Frequent Words" }]
+}

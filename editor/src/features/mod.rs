@@ -1,0 +1,46 @@
+//! The editor features beyond editing text: refactorings, inspections, tests, debugging, HTTP, version control,
+//! profiling and the rest, one module each.
+
+pub mod arch;
+pub mod autoimport;
+pub mod codegen;
+pub mod commands;
+pub mod cpp;
+pub mod credentials;
+pub mod dap;
+pub mod diff;
+pub mod duplicates;
+pub mod editorconfig;
+pub mod endpoints;
+pub mod extras;
+pub mod forge;
+pub mod hierarchy;
+pub mod http;
+pub mod inlay;
+pub mod inspections;
+pub mod jvm;
+pub mod keymaps;
+pub mod local_history;
+pub mod moves;
+pub mod postfix;
+pub mod profile;
+pub mod project;
+pub mod quality;
+pub mod rearrange;
+pub mod refactor;
+pub mod refactor_delegation;
+pub mod refactor_members;
+pub mod runconfig;
+pub mod scratch;
+pub mod search;
+pub mod semantic;
+pub mod signature;
+pub mod structural;
+pub mod syntax;
+pub mod terminal;
+pub mod testrun;
+pub mod todo;
+pub mod toolsets;
+pub mod usages;
+pub mod utils;
+pub mod vcs;

@@ -1,0 +1,11 @@
+[package]
+name = "cascade-ide-term"
+description = "The Cascade IDE terminal emulator: pseudo terminals and sandboxed processes"
+version.workspace = true
+edition = "2024"
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+git = { path = "../../Git", default-features = false, features = ["http"] }
+portable-pty = { package = "ptyport", path = "../../Libs/crates/ptyport" }

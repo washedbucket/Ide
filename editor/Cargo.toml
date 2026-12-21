@@ -1,0 +1,27 @@
+[package]
+name = "cascade-ide"
+version = "0.3.0"
+edition = "2024"
+description = "Cascade IDE: a fast, lightweight, local-first code editor"
+license = "BSD-3-Clause"
+
+[dependencies]
+cascade-ide-term = { path = "../term" }
+cascade-ide-extension = { path = "../extension" }
+extras = { workspace = true }
+netwrd = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+lwlaf = { path = "../../LwLaF/lwlaf" }
+git = { path = "../../Git", default-features = false, features = ["http"] }
+pulldown-cmark = { package = "markpull", path = "../../Libs/crates/markpull", default-features = false, features = ["html"] }
+regex = { package = "rexa", path = "../../Libs/crates/rexa" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rustclad = { path = "../../Rustclad", optional = true }
+
+[features]
+default = ["sqlite", "postgres", "mysql"]
+sqlite = ["dep:rustclad"]
+postgres = []
+mysql = []

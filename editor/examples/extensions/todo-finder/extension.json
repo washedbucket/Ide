@@ -1,0 +1,9 @@
+{
+  "name": "todo-finder",
+  "version": "1.0.0",
+  "description": "Lists TODO / FIXME / HACK comments in the Problems panel.",
+  "command": ["python3", "main.py"],
+  "permissions": ["read_files"],
+  "commands": [{ "id": "todo.find", "title": "Find TODOs in current file" }],
+  "events": ["save", "open"]
+}

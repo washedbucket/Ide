@@ -1,0 +1,3 @@
+# modes.js
+
+IDE modes, one per language, each laid out like the matching JetBrains product: Java, Kotlin, Scala and Groovy (IntelliJ IDEA), Web (WebStorm), Python (PyCharm), Rust (RustRover), C and C++ (CLion), Go (GoLand), .NET (Rider), PHP (PhpStorm), Ruby (RubyMine), Data (DataGrip), Android (Android Studio), Swift and Objective-C (AppCode), Data science (DataSpell), Test automation (Aqua) and Documentation (Writerside). The Android and AppCode modes add the Xcode tools: devices and simulators, profile, sanitizer, coverage and archive. A mode sets the accent colour, the tool buttons in the title bar and, for Data, the view that opens. Auto picks the mode from the files at the top of the open folder; a mode chosen in the title bar is remembered.
